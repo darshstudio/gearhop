@@ -7,7 +7,7 @@ edition = "2021"
 macroquad = "0.4.16"
 
 [package.metadata.android]
-package = "com.gearhop.app"
+package_name = "com.gearhop.app"
 label = "GearHop"
 fullscreen = true
 orientation = "portrait"
