@@ -10,5 +10,4 @@ macroquad = "0.4.16"
 package_name = "com.gearhop.app"
 label = "GearHop"
 fullscreen = true
-orientation = "portrait"
 assets = "android_assets"
