@@ -18,13 +18,13 @@ jobs:
         with:
           targets: aarch64-linux-android
 
-      - name: Configure Android NDK environment
+      - name: Configure Android SDK and NDK
         run: |
           NDK_PATH="${ANDROID_NDK_LATEST_HOME:-$(ls -d $ANDROID_HOME/ndk/* | sort -V | tail -n 1)}"
-          echo "Using NDK at: $NDK_PATH"
           echo "NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
           echo "ANDROID_NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
           echo "ANDROID_NDK_ROOT=$NDK_PATH" >> $GITHUB_ENV
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-29" > /dev/null
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
@@ -38,7 +38,9 @@ jobs:
           cp -r assets android_assets/assets
 
       - name: Build release APK
-        run: cargo quad-apk build --release
+        run: |
+          rm -f Cargo.lock
+          cargo quad-apk build --release
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
