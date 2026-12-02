@@ -5,3 +5,10 @@ edition = "2024"
 
 [dependencies]
 macroquad = "0.4.16"
+
+[package.metadata.android]
+package = "com.gearhop.app"
+label = "GearHop"
+fullscreen = true
+orientation = "portrait"
+assets = "android_assets"
