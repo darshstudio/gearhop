@@ -13,12 +13,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Java 8
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '8'
-
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -26,12 +20,18 @@ jobs:
 
       - name: Configure Android SDK and NDK
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-29" "ndk;21.4.7075529" > /dev/null
+          (yes || true) | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "platforms;android-29" "ndk;21.4.7075529" > /dev/null
           NDK_PATH="$ANDROID_HOME/ndk/21.4.7075529"
           find "$NDK_PATH" -name "libgcc.a" -exec sh -c 'ln -sf "$1" "$(dirname "$1")/libunwind.a"' _ {} \;
           echo "NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
           echo "ANDROID_NDK_HOME=$NDK_PATH" >> $GITHUB_ENV
           echo "ANDROID_NDK_ROOT=$NDK_PATH" >> $GITHUB_ENV
+
+      - name: Setup Java 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
 
       - name: Cache Cargo dependencies
         uses: Swatinem/rust-cache@v2
