@@ -1,16 +1,16 @@
 use gear_hop::ui::button::Button;
 use macroquad::{
-    color::WHITE, math::vec2, text::{TextParams, draw_text_ex}, texture::{DrawTextureParams, Texture2D, draw_texture_ex}, window::{screen_height, screen_width},
+    color::{WHITE, YELLOW}, math::vec2, text::{TextParams, draw_text_ex}, texture::{DrawTextureParams, Texture2D, draw_texture_ex}, window::{screen_height, screen_width},
 };
 
 pub struct MainMenu {
     background: Texture2D,
     play_button: Button,
-    game_version: f32,
+    game_version: &'static str,
 }
 
 impl MainMenu {
-    pub fn new(background: Texture2D, play_button: Button, game_version: f32) -> Self {
+    pub fn new(background: Texture2D, play_button: Button, game_version: &'static str) -> Self {
         Self {
             background,
             play_button,
@@ -43,10 +43,11 @@ impl MainMenu {
         );
 
         draw_text_ex(
-            format!("{}", self.game_version),
+            format!("v{}", self.game_version),
             15.0,
-            15.0,
+            20.0,
             TextParams {
+                color: YELLOW,
                 ..Default::default()
             }
         );

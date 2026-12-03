@@ -10,12 +10,12 @@ pub enum GameState {
 }
 
 pub struct Game {
-    version: f32,
+    version: &'static str,
     game_state: GameState,
 }
 
 impl Game {
-    pub fn new(version: f32, game_state: GameState) -> Self {
+    pub fn new(version: &'static str, game_state: GameState) -> Self {
         Self {
             version,
             game_state,

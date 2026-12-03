@@ -16,6 +16,6 @@ fn window_conf() -> Conf {
 #[macroquad::main(window_conf)]
 async fn main() {
 
-    let mut game = game::Game::new(1.0, game::GameState::MainMenu);
+    let mut game = game::Game::new("1.0.0", game::GameState::MainMenu);
     game.run().await;
 }
