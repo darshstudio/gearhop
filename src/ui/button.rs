@@ -5,7 +5,6 @@ use macroquad::{
     texture::{draw_texture_ex, load_texture, DrawTextureParams, Texture2D},
 };
 
-#[allow(dead_code)]
 pub enum SelfAlign {
     TopLeft,
     TopCenter,

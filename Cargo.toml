@@ -5,9 +5,3 @@ edition = "2021"
 
 [dependencies]
 macroquad = "0.4.16"
-
-[package.metadata.android]
-package_name = "com.gearhop.app"
-label = "GearHop"
-fullscreen = true
-assets = "android_assets"

@@ -3,20 +3,17 @@ use macroquad::prelude::*;
 use gear_hop::ui::button;
 use crate::screen::mainmenu;
 
-#[allow(dead_code)]
 pub enum GameState {
     Playing,
     Paused,
     MainMenu,
 }
 
-#[allow(dead_code)]
 pub struct Game {
     version: f32,
     game_state: GameState,
 }
 
-#[allow(dead_code)]
 impl Game {
     pub fn new(version: f32, game_state: GameState) -> Self {
         Self {
