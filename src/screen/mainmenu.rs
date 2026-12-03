@@ -1,27 +1,26 @@
-use crate::ui::button::Button;
+use gear_hop::ui::button::Button;
 use macroquad::{
-    color::WHITE,
-    math::vec2,
-    texture::{DrawTextureParams, Texture2D, draw_texture_ex},
-    window::{screen_height, screen_width},
+    color::WHITE, math::vec2, text::{TextParams, draw_text_ex}, texture::{DrawTextureParams, Texture2D, draw_texture_ex}, window::{screen_height, screen_width},
 };
 
 pub struct MainMenu {
     background: Texture2D,
     play_button: Button,
+    game_version: f32,
 }
 
 impl MainMenu {
-    pub fn new(background: Texture2D, play_button: Button) -> Self {
+    pub fn new(background: Texture2D, play_button: Button, game_version: f32) -> Self {
         Self {
             background,
             play_button,
+            game_version
         }
     }
 
-    // pub fn update(&self) {
-    //     //
-    // }
+    pub fn is_game_starting(&self) -> bool {
+        self.play_button.is_clicked()
+    }
 
     pub fn draw(&self) {
         let scale_x = screen_width() / self.background.width();
@@ -41,6 +40,15 @@ impl MainMenu {
                 dest_size: Some(vec2(real_width, real_height)),
                 ..Default::default()
             },
+        );
+
+        draw_text_ex(
+            format!("{}", self.game_version),
+            15.0,
+            15.0,
+            TextParams {
+                ..Default::default()
+            }
         );
 
         self.play_button.draw();

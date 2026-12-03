@@ -1,8 +1,8 @@
 use macroquad::{
     color::WHITE,
-    input::{MouseButton, is_mouse_button_down, mouse_position},
-    math::{Rect, vec2},
-    texture::{DrawTextureParams, Texture2D, draw_texture_ex, load_texture},
+    input::{is_mouse_button_down, is_mouse_button_released, mouse_position, MouseButton},
+    math::{vec2, Rect},
+    texture::{draw_texture_ex, load_texture, DrawTextureParams, Texture2D},
 };
 
 #[allow(dead_code)]
@@ -36,8 +36,8 @@ impl Button {
         self_align: SelfAlign,
         scale: f32,
     ) -> Self {
-        let texture = load_texture(&texture_path).await.unwrap();
-        let texture_clicked = load_texture(&texture_clicked_path).await.unwrap();
+        let texture = load_texture(texture_path).await.unwrap();
+        let texture_clicked = load_texture(texture_clicked_path).await.unwrap();
         Self {
             texture,
             texture_clicked,
@@ -49,50 +49,46 @@ impl Button {
     }
 
     pub fn draw(&self) {
-        let (x_axis, y_axis) = self.set_align();
+        let rect = self.get_rect();
 
-        let texture = if !self.is_clicked() {
-            &self.texture
-        } else {
+        let texture = if self.is_pressed() {
             &self.texture_clicked
+        } else {
+            &self.texture
         };
 
         draw_texture_ex(
             texture,
-            x_axis,
-            y_axis,
+            rect.x,
+            rect.y,
             WHITE,
             DrawTextureParams {
-                dest_size: Some(vec2(
-                    self.texture.width() * self.scale,
-                    self.texture.height() * self.scale,
-                )),
+                dest_size: Some(vec2(rect.w, rect.h)),
                 ..Default::default()
             },
         );
     }
 
-    fn is_clicked(&self) -> bool {
-        let button_rect = Rect::new(
-            self.position_x,
-            self.position_y,
-            self.texture.width(),
-            self.texture.height(),
-        );
+    fn is_pressed(&self) -> bool {
         let (mouse_x, mouse_y) = mouse_position();
-
-        is_mouse_button_down(MouseButton::Left) && button_rect.contains(vec2(mouse_x, mouse_y))
+        is_mouse_button_down(MouseButton::Left) && self.get_rect().contains(vec2(mouse_x, mouse_y))
     }
 
-    fn set_align(&self) -> (f32, f32) {
+    pub fn is_clicked(&self) -> bool {
+        let (mouse_x, mouse_y) = mouse_position();
+        is_mouse_button_released(MouseButton::Left)
+            && self.get_rect().contains(vec2(mouse_x, mouse_y))
+    }
+
+    fn get_rect(&self) -> Rect {
         let real_width = self.texture.width() * self.scale;
         let real_height = self.texture.height() * self.scale;
 
-        match self.self_align {
-            SelfAlign::TopLeft => (self.position_x * 1.0, self.position_y * 1.0),
-            SelfAlign::TopCenter => (self.position_x - (real_width / 2.0), self.position_y * 1.0),
-            SelfAlign::TopRight => (self.position_x - real_width, self.position_y * 1.0),
-            SelfAlign::MiddleLeft => (self.position_x * 1.0, self.position_y - (real_height / 2.0)),
+        let (x, y) = match self.self_align {
+            SelfAlign::TopLeft => (self.position_x, self.position_y),
+            SelfAlign::TopCenter => (self.position_x - (real_width / 2.0), self.position_y),
+            SelfAlign::TopRight => (self.position_x - real_width, self.position_y),
+            SelfAlign::MiddleLeft => (self.position_x, self.position_y - (real_height / 2.0)),
             SelfAlign::MiddleCenter => (
                 self.position_x - (real_width / 2.0),
                 self.position_y - (real_height / 2.0),
@@ -101,12 +97,14 @@ impl Button {
                 self.position_x - real_width,
                 self.position_y - (real_height / 2.0),
             ),
-            SelfAlign::BottomLeft => (self.position_x * 1.0, self.position_y - real_height),
+            SelfAlign::BottomLeft => (self.position_x, self.position_y - real_height),
             SelfAlign::BottomCenter => (
                 self.position_x - (real_width / 2.0),
                 self.position_y - real_height,
             ),
             SelfAlign::BottomRight => (self.position_x - real_width, self.position_y - real_height),
-        }
+        };
+
+        Rect::new(x, y, real_width, real_height)
     }
 }

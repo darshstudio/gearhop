@@ -1,6 +1,6 @@
 use macroquad::prelude::*;
 
-use crate::ui::button;
+use gear_hop::ui::button;
 use crate::screen::mainmenu;
 
 #[allow(dead_code)]
@@ -25,7 +25,7 @@ impl Game {
         }
     }
 
-    pub async fn run(&self) {
+    pub async fn run(&mut self) {
         let menu_background = load_texture("assets/background/bg_menu.png").await.unwrap();
         let play_button = button::Button::new(
             "assets/buttons/play.png",
@@ -39,36 +39,18 @@ impl Game {
 
 
 
-        let main_menu_screen = mainmenu::MainMenu::new(menu_background, play_button);
-
-        // let scale_x = screen_width() / menu_background.width();
-        // let scale_y = screen_height() / menu_background.height();
-        // let scale = scale_x.max(scale_y);
-        // let draw_w = menu_background.width() * scale;
-        // let draw_h = menu_background.height() * scale;
-        // let x = (screen_width() - draw_w) * 0.5;
-        // let y = (screen_height() - draw_h) - 0.5;
-
+        let main_menu_screen = mainmenu::MainMenu::new(menu_background, play_button, self.version);
 
         loop {
             clear_background(BLACK);
 
             match self.game_state {
                 GameState::MainMenu => {
-
                     main_menu_screen.draw();
-                    // self.main_menu().await;
 
-                    // draw_texture_ex(
-                    //     &menu_background,
-                    //     x,
-                    //     y,
-                    //     WHITE,
-                    //     DrawTextureParams {
-                    //         dest_size: Some(vec2(draw_w, draw_h)),
-                    //         ..Default::default()
-                    //     },
-                    // );
+                    if main_menu_screen.is_game_starting() {
+                        self.game_state = GameState::Playing;
+                    }
                 }
                 GameState::Playing => {
                     draw_text("Playing", 10.0, 10.0, 20.0, YELLOW);

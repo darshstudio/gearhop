@@ -3,13 +3,6 @@
 version = 4
 
 [[package]]
-name = "GearHop"
-version = "0.1.0"
-dependencies = [
- "macroquad",
-]
-
-[[package]]
 name = "adler2"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -115,6 +108,13 @@ checksum = "e796cb6894e6418daacea84b28dd4f98d3b32c74d5bb452ba1ecfbf5ad8e84ca"
 dependencies = [
  "hashbrown",
  "ttf-parser",
+]
+
+[[package]]
+name = "gear_hop"
+version = "0.1.0"
+dependencies = [
+ "macroquad",
 ]
 
 [[package]]

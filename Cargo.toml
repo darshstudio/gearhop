@@ -1,5 +1,5 @@
 [package]
-name = "GearHop"
+name = "gear_hop"
 version = "0.1.0"
 edition = "2021"
 
