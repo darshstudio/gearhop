@@ -65,5 +65,5 @@ cargo run
 
 ## Tech Stack
 
-- **Language:** Rust (2021 edition)
+- **Language:** Rust (2024 edition)
 - **Framework:** `macroquad` `0.4.16`
